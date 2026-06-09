@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
+    <title>Document</title>
+</head>
+<body>
+
+    <div>
+        <nav class="sticky top-0 z-10 p-3 bg-grey-400 border-2 border-black rounded-md shadow-[2px_2px_0px_rgba(0,0,0,1)] flex justify-between items-center">
+            <div>
+                <b class="text-4xl font-Extrabold px-2">
+                    <span>ZARA</span>
+                </b>
+            <div>
+            <div class="flex gap-4">
+                <a href="#PAGE-Home" class="font-bold uppercase hover:underline">Home</a>
+                <a href="#PAGE-Detail" class="font-bold uppercase text-gray-500 hover:underline">Detail Demo</a>
+            </div>
+
+
+                
+           
+        </nav>
+    </div>
+    <div id="PAGE-Home" class="block">
+        <section class="mb-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- Search Input -->
+            <div class="flex flex-col gap-1">
+                <label class="font-bold text-sm">Cari Kemeja:</label>
+                <input type="text" placeholder="Masukkan nama kemeja..." 
+                    class="p-2.5 border-2 border-black rounded-md shadow-[2px_2px_0px_rgba(0,0,0,1)] focus:outline-none bg-white">
+            </div>
+
+            <div class="flex flex-col gap-1">
+                <label class="font-bold text-sm">Filter Bahan:</label>
+                <select class="p-2.5 border-2 border-black rounded-md shadow-[2px_2px_0px_rgba(0,0,0,1)] focus:outline-none bg-white font-medium">
+                    <option value="">Semua Bahan</option>
+                    <option value="satin">Satin</option>
+                    <option value="linen">Linen</option>
+                    <option value="katun">Katun / Flanel</option>
+                    <option value="denim">Denim</option>
+                </select>
+            </div>
+
+            <div class="flex flex-col gap-1">
+                <label class="font-bold text-sm">Urutkan:</label>
+                <select class="p-2.5 border-2 border-black rounded-md shadow-[2px_2px_0px_rgba(0,0,0,1)] focus:outline-none bg-white font-medium">
+                    <option value="az">Nama: A - Z</option>
+                    <option value="za">Nama: Z - A</option>
+                    <option value="terbaru">Terbaru</option>
+                </select>
+            </div>
+        </section>
+        
+        <main class="mt-5 bg-white grid grid-cols-2 gap-5">
+            <div class="flex gap-4 bg-blue-400 border-2 border-black p-5 rounded-md shadow-[2px_2px_0px_rgba(0,0,0,1)]">
+                <div>
+                <img src="https://static.zara.net/assets/public/049e/58ab/e7624fcaba60/abc20308479e/06085432250-p/06085432250-p.jpg?ts=1780647403404&w=1024"
+                    alt="product image"
+                    class="border-2 border-white rounded-md shadow-[2px_2px_0px_rgba(0,0,0,1)]">
+                    </div>
+                    <div>   
+                        <b>KEMEJA SATIN GRAFIS BERMOTIF</b>
+                        <hr class="h-px my-2 bg-black border-0">
+                        <p>
+                            Kemeja boxy fit dibuat dari kain satin. Kerah bowling dan lengan pendek. Cetakan teks dan grafis kombinasi kontras di bagian depan dan belakang. Penutup depan kancing deret.
+                        </p>
+                    </div>
+            </div>
+
+             <div class="flex gap-4 bg-blue-400 border-2 border-black p-5 rounded-md shadow-[2px_2px_0px_rgba(0,0,0,1)]">
+                <div>
+                <img src="https://static.zara.net/assets/public/4db0/aca7/398d46a69fb6/7c2dc1e937bb/05070904250-081-p/05070904250-081-p.jpg?ts=1780383098101&w=1024"
+                    alt="product image"
+                    class="border-2 border-white rounded-md shadow-[2px_2px_0px_rgba(0,0,0,1)]">
+                    </div>
+                    <div>   
+                        <b>KEMEJA RELAXED FIT 100% LINEN</b>
+                        <hr class="h-px my-2 bg-black border-0">
+                        <p>
+                            Kemeja relaxed fit terbuat dari kain linen. Kerah bowling dan lengan pendek. Bagian bawah dengan belahan samping. Penutup bagian depan kancing deret.
+                        </p>
+                    </div>
+            </div>
+
+
+            <div class="flex gap-4 bg-blue-400 border-2 border-black p-5 rounded-md shadow-[2px_2px_0px_rgba(0,0,0,1)]">
+                <div>
+                <img src="https://static.zara.net/assets/public/aaff/88b6/d9ba48c5b31d/ba321683a6f6/06085426250-p/06085426250-p.jpg?ts=1780387395670&w=1024"
+                    alt="product image"
+                    class="border-2 border-white rounded-md shadow-[2px_2px_0px_rgba(0,0,0,1)]">
+                    </div>
+                    <div>   
+                        <b>KEMEJA CUCIAN MOTIF GRAFIS</b>
+                        <hr class="h-px my-2 bg-black border-0">
+                        <p>
+                            Kemeja relaxed fit terbuat dari bahan katun. Kerah lapel dan lengan pendek. Motif kombinasi kontras di bagian depan dan belakang. Penutup depan kancing deret.
+                        </p>
+                    </div>
+            </div>
+
+
+            <div class="flex gap-4 bg-blue-400 border-2 border-black p-5 rounded-md shadow-[2px_2px_0px_rgba(0,0,0,1)]">
+                <div>
+                <img src="https://static.zara.net/assets/public/a01e/e828/3a664f18a204/6dd981447aa1/06124451712-p/06124451712-p.jpg?ts=1776680675922&w=1024"
+                    class="border-2 border-white rounded-md shadow-[2px_2px_0px_rgba(0,0,0,1)]">
+                    </div>
+                    <div>   
+                        <b>KEMEJA DENIM FLUID REGULAR FIT</b>
+                        <hr class="h-px my-2 bg-black border-0">
+                        <p>
+                            Kemeja regular fit terbuat dari denim ringan dengan lyocell, katun, dan 13% linen. Kerah lapel dan lengan panjang dengan manset berkancing. Efek pudar. Penutup depan dengan deretan kancing.
+                        </p>
+                    </div>
+            </div>
+
+
+              <div class="flex gap-4 bg-blue-400 border-2 border-black p-5 rounded-md shadow-[2px_2px_0px_rgba(0,0,0,1)]">
+                <div>
+                <img src="https://static.zara.net/assets/public/b871/7aed/5d894d839d51/ee6ee6304b9b/07446444064-p/07446444064-p.jpg?ts=1769694246221&w=1024"
+                    class="border-2 border-white rounded-md shadow-[2px_2px_0px_rgba(0,0,0,1)]">
+                    </div>
+                    <div>   
+                        <b>KEMEJA KOTAK-KOTAK FLANEL BORDIRAN</b>
+                        <hr class="h-px my-2 bg-black border-0">
+                        <p>
+                            Kemeja cropped fit dibuat dari kain katun dengan sentuhan flanel. Kerah lapel dan lengan panjang keliman manset dengan kancing. Kantong tempel dengan detail bordiran di dada. Keliman dengan belahan di sisi. Penutup depan kancing deret.
+                        </p>
+                    </div>
+            </div>
+
+               <div class="flex gap-4 bg-blue-400 border-2 border-black p-5 rounded-md shadow-[2px_2px_0px_rgba(0,0,0,1)]">
+                <div>
+                <img src="https://static.zara.net/assets/public/5376/2826/fc1a4c7ea0d8/76d21a718995/01006475250-510-p/01006475250-510-p.jpg?ts=1777455893410&w=1024"
+                    class="border-2 border-white rounded-md shadow-[2px_2px_0px_rgba(0,0,0,1)]">
+                    </div>
+                    <div>   
+                        <b>KEMEJA JACQUARD MOTIF PAISLEY</b>
+                        <hr class="h-px my-2 bg-black border-0">
+                        <p>
+                            Kemeja boxy fit terbuat dari bahan katun ringan. Kerah bowling dan lengan pendek. Penutup depan kancing deret.
+                        </p>
+                    </div>
+            </div>
+
+        </main>
+        
+    </div>
+    
+</body>
+</html>
