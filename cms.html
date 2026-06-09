@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
+    <title>Document</title>
+</head>
+<body class="bg-gray-100 p-6 text-sm">
+
+    <div id="login-page" class="max-w-md mx-auto my-10 bg-white p-6 border rounded shadow-sm">
+        <h2 class="text-xl font-bold mb-4 text-center">Login Admin</h2>
+        <form class="flex flex-col gap-3">
+            <input type="email" placeholder="Email Admin" class="p-2 border rounded" required>
+            <input type="password" placeholder="Password" class="p-2 border rounded" required>
+            <button type="submit" class="bg-blue-500 text-white p-2 rounded font-bold">Login</button>
+        </form>
+    </div>
+
+    <hr class="my-10 border-gray-300">
+
+    <nav class="bg-gray-800 text-white p-3 rounded mb-6 flex gap-4">
+        <span class="font-bold mr-4">ZARA</span>
+        <a href="#table-utama" class="hover:underline">Data Kemeja</a>
+        <a href="#table-kedua" class="hover:underline">Data Kategori</a>
+        <a href="#form-user" class="hover:underline">Tambah User</a>
+    </nav>
+
+    <div class="bg-white p-4 border rounded mb-6">
+        <div class="flex justify-between items-center mb-4">
+            <h3 class="text-lg font-bold">Daftar Entitas Utama (Kemeja)</h3>
+            <button class="bg-green-500 text-white px-3 py-1.5 rounded font-bold">+ Tambah Kemeja (CREATE)</button>
+        </div>
+
+        <table class="w-full border-collapse border border-gray-300">
+            <thead class="bg-gray-200">
+                <tr>
+                    <th class="border border-gray-300 p-2 text-left">No</th>
+                    <th class="border border-gray-300 p-2 text-left">Gambar</th>
+                    <th class="border border-gray-300 p-2 text-left">Nama Produk</th>
+                    <th class="border border-gray-300 p-2 text-left">Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="border border-gray-300 p-2">1</td>
+                    <td class="border border-gray-300 p-2">
+                        <img src="https://static.zara.net/assets/public/049e/58ab/e7624fcaba60/abc20308479e/06085432250-p/06085432250-p.jpg?ts=1780647403404&w=128" class="w-12 h-12 object-cover">
+                    </td>
+                    <td class="border border-gray-300 p-2 font-bold">KEMEJA SATIN GRAFIS BERMOTIF</td>
+                    <td class="border border-gray-300 p-2 flex gap-2">
+                        <button class="bg-yellow-500 text-white px-2 py-1 rounded text-xs">Edit</button>
+                        <button class="bg-purple-500 text-white px-2 py-1 rounded text-xs">Upload Img</button>
+                        <button class="bg-red-500 text-white px-2 py-1 rounded text-xs">Hapus</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="border border-gray-300 p-2">2</td>
+                    <td class="border border-gray-300 p-2">
+                        <img src="https://static.zara.net/assets/public/4db0/aca7/398d46a69fb6/7c2dc1e937bb/05070904250-081-p/05070904250-081-p.jpg?ts=1780383098101&w=1024" class="w-12 h-12 object-cover">
+                    </td>
+                    <td class="border border-gray-300 p-2 font-bold">KEMEJA RELAXED FIT 100% LINE</td>
+                    <td class="border border-gary-300 p-2 flex gap-2">
+                        <button class="bg-yellow-500 text-white px-2 py-1 rounded text-xs">Edit</button>
+                        <button class="bg-purple-500 text-white px-2 py-1 rounded text-xs">Uploud Img</button>
+                        <button class="bg-red-500 text-white px-2 py-1 rounded text-xs">
+                            Hapus
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="bg-white p-4 border rounded mb-6">
+        <h3 class="text-lg font-bold mb-4">Daftar Entitas Kedua (Kategori)</h3>
+        <table class="w-full border-collapse border border-gray-300 max-w-md">
+            <thead class="bg-gray-200">
+                <tr>
+                    <th class="border border-gray-300 p-2 text-left">ID</th>
+                    <th class="border border-gray-300 p-2 text-left">Nama Kategori</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="border border-gray-300 p-2">CAT-01</td>
+                    <td class="border border-gray-300 p-2">Satin Pria</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="bg-white p-4 border rounded max-w-md">
+        <h3 class="text-lg font-bold mb-3">Form Registrasi User Baru (ADD USER)</h3>
+        <form class="flex flex-col gap-3">
+            <input type="text" placeholder="Nama Lengkap" class="p-2 border rounded" required>
+            <input type="email" placeholder="Email Baru" class="p-2 border rounded" required>
+            <input type="password" placeholder="Password" class="p-2 border rounded" required>
+            <button type="submit" class="bg-black text-white p-2 rounded font-bold">Daftarkan User</button>
+        </form>
+    </div>
+
+
+
+</body>
+</html>
