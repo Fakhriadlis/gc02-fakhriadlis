@@ -29,6 +29,45 @@ function App() {
             </div>
           </div>
 
+          {/*navbar*/}
+          <div style={{ display: 'flex', background: '#1f2937', color:'#fff', padding:'10px 20px', borderRadius: '6px', justifyContent:'space-between', alignItems: 'center', marginBottom: '20px' }}>
+            <span style={{ fontWeight: 'bold' }}>ZARA ADMIN</span>
+            <div style={{ display: 'flex', gap: '15px', fontSize: '14px'}}>
+              <span style={{ cursor: 'pointer', textDecoration: 'underline' }}>Dashboard</span>
+            <span style={{ cursor: 'pointer' }}>Products</span>
+            <span style={{ cursor: 'pointer', color: '#f87171' }}>Logout</span>
+            </div>
+          </div>
+
+          {/*list*/}
+          <div style={{ marginBottom: '40px', border:'1px solid #ddd', padding: '15px', borderRadius:'6px'}}>
+              <h3 style={{ fontSize: '16px', fontWeight: 'bold', marginBlock: '15px'}}>Product</h3>
+              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '14px'}}>
+                <thead>
+                  <tr style={{ backgroundColor: '#f3f4f6', borderBottom: '2px solid #ddd', textAlign: 'left'}}>
+                    <th style={{ padding: '10px' }}>Gambar</th>
+                    <th style={{ padding: '10px' }}>Nama Pakaian</th>
+                    <th style={{ padding: '10px' }}>Harga</th>
+                    <th style={{ padding: '10px' }}>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {listBaju.map((baju) =>
+                    <tr key={baju.id} style={{borderBottom: '1px solid #eee'}}>
+                      <td style={{ padding: '10px' }}><img src={baju.image} style={{ width: '40px', height: '40px', objectFit: 'cover', borderRadius: '4px'}}/></td>
+                      <td style={{ padding: '10px', fontWeight: 'bold' }}>{baju.title}</td>
+                      <td style={{ padding: '10px' }}>{baju.price}</td>
+                      <td style={{ padding: '10px', display: 'flex', gap: '5px' }}>
+                        <button style={{ padding: '4px 8px', backgroundColor: '#3b82f6', color: '#fff', border: 'none', borderRadius: '4px', cursor: 'pointer' }}>Edit</button>
+                        <button style={{ padding: '4px 8px', backgroundColor: '#ef4444', color: '#fff', border: 'none', borderRadius: '4px', cursor: 'pointer' }}>Hapus</button>
+                      </td>
+
+                    </tr>
+                  )}
+                </tbody>
+              </table>
+          </div>
+
 
 
 
