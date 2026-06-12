@@ -1,37 +1,43 @@
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Button from './components/Button'
 import ProductCard from './components/ProductCard';
+import axios from 'axios';
+import { toast } from 'sonner';
+
 
 function App() {
   const [page, setPage] = useState('home')
-
+  
   const [selectedProduct, setSelectedProduct] = useState(null)
+  const [listBaju, setListBaju] = useState([])
+  const [loading, setLoading] = useState(true)
 
+  const fetchProduct = async () =>{
+    try {
+      setLoading(true)
 
-  const listBaju = [
-    {
-      id: 1,
-      title: "KEMEJA SATIN GRAFIS",
-      price: "Rp 1.099.000",
-      description: "Kemeja kain satin dengan kerah bowling dan lengan pendek.",
-      image: "https://static.zara.net/assets/public/049e/58ab/e7624fcaba60/abc20308479e/06085432250-p/06085432250-p.jpg?ts=1780647403404&w=256"
-    },
-    {
-      id: 2,
-      title: "KEMEJA LINEN RELAXED",
-      price: "Rp 899.000",
-      description: "Kemeja relaxed fit terbuat dari kain linen 100% yang adem.",
-      image: "https://static.zara.net/assets/public/4db0/aca7/398d46a69fb6/7c2dc1e937bb/05070904250-081-p/05070904250-081-p.jpg?ts=1780383098101&w=256"
+      const response = await axios.get('https://api.p2.gc01aio.foxhub.space/apis/pub/products/products')
+      setListBaju(response.data.data);
+      toast.success('Data Berhasil dimuat!')
+    } catch (error) {
+      toast.error('Gagal muat data')
+    }finally{
+      setLoading(false)
     }
-  ];
-
+  }
+  useEffect(() =>{
+    fetchProduct()
+  }, [])
+  
   const handleGoToDetail = (baju) => {
     setSelectedProduct(baju)
     setPage('detail')
-  
+    
+    
   
   }
+  
 
   return (
     <>
@@ -51,20 +57,20 @@ function App() {
               </select>
             </div>
 
-
+            {loading ? <p>Loading data...</p> :(
             <div style={{ display: 'flex', gap: '15px', flexWrap: 'wrap', marginBottom: '30px' }}>
               {listBaju.map((baju) => (
                 <ProductCard 
                   key={baju.id}
-                  title={baju.title}
+                  name={baju.name}
                   price={baju.price}
                   description={baju.description}
-                  image={baju.image}
+                  image={baju.imgUrl}
                   onDetail={() => handleGoToDetail(baju)}
                 />
               ))}
             </div>
-
+            )}
             <div style={{ display: 'flex', gap: '5px', alignItems: 'center' }}>
               <Button text="← Prev" color="black" onClick={() => alert('Halaman Sebelumnya')} />
               <span style={{ fontSize: '13px', fontWeight: 'bold', padding: '0 10px' }}>Halaman 1</span>
@@ -78,9 +84,9 @@ function App() {
           <div style={{ backgroundColor: '#ffffff', padding: '20px', borderRadius: '8px', border: '1px solid #ddd', maxWidth: '400px', margin: '0 auto' }}>
             <h2 style={{ fontSize: '18px', fontWeight: 'bold', marginBottom: '15px' }}>Detail Pakaian (Public Site)</h2>
             
-            <img src={selectedProduct.image} alt={selectedProduct.title} style={{ width: '100%', height: '300px', objectFit: 'cover', borderRadius: '6px', marginBottom: '15px' }} />
+            <img src={selectedProduct.imgUrl} alt={selectedProduct.name} style={{ width: '100%', height: '300px', objectFit: 'cover', borderRadius: '6px', marginBottom: '15px' }} />
             
-            <h3 style={{ fontSize: '16px', margin: '0 0 5px 0', fontWeight: 'bold' }}>{selectedProduct.title}</h3>
+            <h3 style={{ fontSize: '16px', margin: '0 0 5px 0', fontWeight: 'bold' }}>{selectedProduct.name}</h3>
             <p style={{ fontSize: '14px', fontWeight: 'bold', color: '#10b981', margin: '0 0 10px 0' }}>{selectedProduct.price}</p>
             
             <h4 style={{ margin: '15px 0 5px 0', fontSize: '12px', color: '#374151' }}>Deskripsi:</h4>
