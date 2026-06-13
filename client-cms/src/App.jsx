@@ -1,35 +1,61 @@
+import { useEffect, useState } from "react";
+import axios from "axios";
+import { toast, Toaster } from "sonner";
 import Button from "./components/Button"
+
+
+const BASE_URL = 'https://api.p2.gc01aio.foxhub.space'
 
 function App() {
   
-  const listBaju = [
-    {
-      id: 1,
-      title: "KEMEJA SATIN GRAFIS",
-      price: "Rp 1.099.000",
-      image: "https://static.zara.net/assets/public/049e/58ab/e7624fcaba60/abc20308479e/06085432250-p/06085432250-p.jpg?ts=1780647403404&w=256"
-    },
-    {
-      id: 2,
-      title: "KEMEJA LINEN RELAXED",
-      price: "Rp 899.000",
-      image: "https://static.zara.net/assets/public/4db0/aca7/398d46a69fb6/7c2dc1e937bb/05070904250-081-p/05070904250-081-p.jpg?ts=1780383098101&w=256"
+  const [page, setPage] = useState('login')
+  const [token, setToken] = useState(localStorage.getItem('token') || '')
+
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+
+
+  useEffect(() => {
+    if(token) {
+      setPage('list')
+      fetchProduk()
+      fetchCategories()
     }
-  ];
+  }, [token])
+
+  const handleLogin = async () => {
+    try {
+      const response  = await axios.post(`${BASE_URL}/apis/auth/login`, {
+        email, 
+        password
+      })
+
+      const t = response.data.token
+      localStorage.setItem('token', t)
+      setToken(t)
+      toast.success('Login berhasil!')
+
+
+    } catch (error) {
+      toast.error(error.response?.data?.message || 'Login gagal')
+
+    }
+  }
 
   return (
     <>
+     <Toaster position="top-right" />
       <div style={{ fontFamily: 'sans-serif', backgroundColor: '#f3f4f6', minHeight: '100vh', padding: '20px'}}>
           <div style={{backgroundColor: '#fff', padding: '20fx', borderRadius: '8px', boxShadow:'0 1px 3 px rgba(0,0,0,0.1)'}}>
             <h3 style={{ fontSize: '16px', fontWeight: 'bold', marginBottom: '15px'}}>Login</h3>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px'}}>
-              <input type="email" placeholder="Email Address" style={{ padding: '8px', borderRadius: '4px', border: '1px solid #ccc' }} />
-            <input type="password" placeholder="Password" style={{ padding: '8px', borderRadius: '4px', border: '1px solid #ccc' }} />
-            <Button text="Sign In" color="black" onClick={() => alert('Login Statis')} />
+              <input type="email" placeholder="Email Address" value={email} onChange={e => setEmail(e.target.value)} style={{ padding: '8px', borderRadius: '4px', border: '1px solid #ccc' }} />
+            <input type="password" placeholder="Password" value={password} onChange={e => setPassword(e.target.value)}style={{ padding: '8px', borderRadius: '4px', border: '1px solid #ccc' }} />
+            <Button text="Sign In" color="black" onClick={handleLogin} />
             </div>
           </div>
 
-          {/*navbar*/}
+          {/* navbar
           <div style={{ display: 'flex', background: '#1f2937', color:'#fff', padding:'10px 20px', borderRadius: '6px', justifyContent:'space-between', alignItems: 'center', marginBottom: '20px' }}>
             <span style={{ fontWeight: 'bold' }}>ZARA ADMIN</span>
             <div style={{ display: 'flex', gap: '15px', fontSize: '14px'}}>
@@ -37,9 +63,9 @@ function App() {
             <span style={{ cursor: 'pointer' }}>Products</span>
             <span style={{ cursor: 'pointer', color: '#f87171' }}>Logout</span>
             </div>
-          </div>
+          </div> */}
 
-          {/*list*/}
+          {/* list
           <div style={{ marginBottom: '40px', border:'1px solid #ddd', padding: '15px', borderRadius:'6px'}}>
               <h3 style={{ fontSize: '16px', fontWeight: 'bold', marginBlock: '15px'}}>Product</h3>
               <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '14px'}}>
@@ -66,9 +92,9 @@ function App() {
                   )}
                 </tbody>
               </table>
-          </div>
+          </div> */}
 
-          {/*add edit form sama */}
+          {/* add edit form sama
           <div style={{ padding: '20px', border:'1px solid #ddd', borderRadius: '6px', maxWidth: '450px'}}>
             <h3 style={{ fontSize: '16px', fontWeight: 'bold', marginBottom: '5px'}}>Form</h3>
             <div style={{ display:'flex', flexDirection: 'column', gap:'12px'}}>
@@ -84,9 +110,9 @@ function App() {
               <textarea 
                 placeholder="Masukkan detail deskripsi " 
                 style={{ width: '100%', padding: '8px', borderRadius: '4px', border: '1px solid #ccc', height: '100px' }} 
-              />
+              /> */}
 
-              <div style={{ padding: '20px', border:'1px solid #ddd', borderRadius: '6px', maxWidth: '450px', marginBottom: '20px' }}>
+              {/* <div style={{ padding: '20px', border:'1px solid #ddd', borderRadius: '6px', maxWidth: '450px', marginBottom: '20px' }}>
                
                 
                 <label style={{ fontSize: '12px' }}>Upload Gambar (URL):</label>
@@ -110,7 +136,7 @@ function App() {
           </div>
 
 
-
+ */}
 
       </div>
     </>
