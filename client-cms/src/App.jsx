@@ -142,6 +142,42 @@ function App() {
     }
   }
 
+  const handleDelete = async (id) => {
+  if (window.confirm("Yakin ingin menghapus produk ini?")) {
+    try {
+      const headers = { Authorization: `Bearer ${localStorage.getItem('token')}` };
+      await axios.delete(`${BASE_URL}/apis/products/products/${id}`, { headers });
+      toast.success('Produk berhasil dihapus!');
+      fetchProduk();
+    } catch (error) {
+      toast.error('Gagal menghapus produk');
+    }
+  }
+};
+
+const handleUploadImage = async (id, file) => {
+  if (!file) {
+    toast.error("Pilih file terlebih dahulu!");
+    return;
+  }
+  
+  console.log("Mengirim file:", file);
+  try {
+    const formData = new FormData();
+    formData.append('file', file); 
+    const headers = { 
+      Authorization: `Bearer ${localStorage.getItem('token')}`,
+
+    };
+    await axios.patch(`${BASE_URL}/apis/products/products/${id}`, formData, { headers });
+    toast.success('Gambar berhasil diupdate!');
+    fetchProduk();
+  } catch (error) {
+    console.error("Error Detail:", error.response?.data);
+    toast.error('Gagal upload gambar');
+  }
+};
+
 
 
   useEffect(() => {
@@ -212,7 +248,18 @@ useEffect(() => {
                       <td style={{ padding: '10px' }}>{produk.name}</td>
                       <td style={{ padding: '10px' }}>Rp {produk.price?.toLocaleString()}</td>
                       <td style={{ padding: '10px' }}>
+                        <div style={{ display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' }}>
                         <button onClick={() => handleEdit(produk)} style={{ cursor: 'pointer' }}>Edit</button>
+                        <button onClick={() => handleDelete(produk.id)} style={{ cursor: 'pointer', color: 'red' }}>Delete</button>
+                        <label style={{ cursor: 'pointer', padding: '5px 10px', backgroundColor: '#e5e7eb', borderRadius: '4px', fontSize: '12px' }}>
+                          Upload
+                          <input 
+                            type="file" 
+                            onChange={(e) => handleUploadImage(produk.id, e.target.files[0])}
+                            style={{ display: 'none' }} 
+                          />
+                        </label>
+                        </div>
                       </td>
                     </tr>
                   ))}
